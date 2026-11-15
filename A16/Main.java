@@ -5,6 +5,7 @@ public class Main {
     public static void main(String[] args) {
         testDevice(new Tv());
         testDevice(new Radio());
+        testDevice(new SmartTv());
     }
 
     public static void testDevice(Device device) {
@@ -17,6 +18,13 @@ public class Main {
         AdvancedRemote advancedRemote = new AdvancedRemote(device);
         advancedRemote.power();
         advancedRemote.mute();
+        device.printStatus();
+
+        System.out.println("Tests with smart remote.");
+        SmartRemote smartRemote = new SmartRemote(device);
+        smartRemote.power();
+        smartRemote.mute();
+        smartRemote.browseInternet();
         device.printStatus();
     }
 }
